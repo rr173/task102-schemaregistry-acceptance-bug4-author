@@ -350,7 +350,7 @@ func (r *Registry) CheckCompat(subject string, def []byte) (*CompatResult, error
 	if err != nil {
 		return nil, err
 	}
-	if len(olds) > 0 {
+	if len(olds) > 0 && !compat.IsTransitive(mode) {
 		olds = olds[len(olds)-1:]
 	}
 	if ok, v := compat.CheckAgainst(mode, olds, cand); !ok {
